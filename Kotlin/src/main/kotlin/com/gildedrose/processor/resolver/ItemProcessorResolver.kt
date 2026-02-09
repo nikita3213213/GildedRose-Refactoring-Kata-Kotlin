@@ -3,7 +3,6 @@ package com.gildedrose.processor.resolver
 import com.gildedrose.Item
 import com.gildedrose.processor.ItemProcessor
 import com.gildedrose.processor.resolver.matcher.ItemMatcher
-import java.util.*
 
 /**
  * Resolver for determining the appropriate ItemProcessor for a given item based on a set of rules.
@@ -19,12 +18,12 @@ class ItemProcessorResolver(
      * @return The resolved ItemProcessor
      * @throws RuntimeException if no processor is found for the given item
      */
-    fun resolve(item: Item): Optional<ItemProcessor> {
+    fun resolve(item: Item): ItemProcessor {
         for ((matcher, processor) in processorMap) {
             if (matcher.match(item)) {
-                return Optional.of(processor)
+                return processor
             }
         }
-        return Optional.empty()
+        throw RuntimeException("No processor found for item: ${item.name}")
     }
 }

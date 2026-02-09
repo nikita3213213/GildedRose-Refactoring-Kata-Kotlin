@@ -1,14 +1,24 @@
 package com.gildedrose
 
+import com.gildedrose.processor.resolver.ItemProcessorResolver
+import com.gildedrose.processor.resolver.ItemProcessorResolverFactory
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.TestInstance
 import kotlin.test.Test
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 internal class SulfurasTest {
+
+    @BeforeAll
+    fun setup() {
+        itemProcessorResolver = ItemProcessorResolverFactory.create()
+    }
 
     @Test
     fun neverChanges_sellInAndQualityStaySame() {
         val items = listOf(Item(NAME, 0, 80))
-        val app = GildedRose(items)
+        val app = GildedRose(items, itemProcessorResolver)
 
         updateDays(app, 5)
 
@@ -18,7 +28,7 @@ internal class SulfurasTest {
     @Test
     fun neverChanges_evenWithNegativeSellIn() {
         val items = listOf(Item(NAME, -1, 80))
-        val app = GildedRose(items)
+        val app = GildedRose(items, itemProcessorResolver)
 
         updateDays(app, 5)
 
@@ -39,5 +49,6 @@ internal class SulfurasTest {
 
     private companion object {
         private const val NAME = "Sulfuras, Hand of Ragnaros"
+        private lateinit var itemProcessorResolver: ItemProcessorResolver
     }
 }

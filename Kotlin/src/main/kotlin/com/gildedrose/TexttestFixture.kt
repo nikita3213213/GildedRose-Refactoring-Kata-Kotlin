@@ -1,5 +1,7 @@
 package com.gildedrose
 
+import com.gildedrose.processor.resolver.ItemProcessorResolverFactory
+
 fun main(args: Array<String>) {
 
     println("OMGHAI!")
@@ -17,7 +19,8 @@ fun main(args: Array<String>) {
             Item("Conjured Mana Cake", 3, 6)
     )
 
-    val app = GildedRose(items)
+    val itemProcessorResolver = ItemProcessorResolverFactory.create()
+    val app = GildedRose(items, itemProcessorResolver)
 
     var days = 2
     if (args.size > 0) {

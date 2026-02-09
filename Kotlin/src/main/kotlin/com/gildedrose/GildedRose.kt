@@ -1,9 +1,22 @@
 package com.gildedrose
 
-class GildedRose(val items: List<Item>) {
+import com.gildedrose.processor.resolver.ItemProcessorResolver
+
+class GildedRose(
+    private val items: List<Item>,
+    private val itemProcessorResolver: ItemProcessorResolver
+) {
 
     fun updateQuality() {
         for (i in items.indices) {
+
+            val itemProcessorOptional = itemProcessorResolver.resolve(items[i])
+            if (itemProcessorOptional.isPresent) {
+                val itemProcessor = itemProcessorOptional.get()
+                itemProcessor.process(items[i])
+                continue
+            }
+
             if (items[i].name != "Aged Brie" && items[i].name != "Backstage passes to a TAFKAL80ETC concert") {
                 if (items[i].quality > 0) {
                     if (items[i].name != "Sulfuras, Hand of Ragnaros") {

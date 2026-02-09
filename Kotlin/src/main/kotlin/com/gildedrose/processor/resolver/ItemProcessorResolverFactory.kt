@@ -1,0 +1,25 @@
+package com.gildedrose.processor.resolver
+
+import com.gildedrose.processor.ItemProcessor
+import com.gildedrose.processor.SulfurasItemProcessor
+import com.gildedrose.processor.resolver.matcher.ItemMatcher
+import com.gildedrose.processor.resolver.matcher.SulfurasMatcher
+
+/**
+ * Factory class for creating an ItemProcessorResolver with the appropriate rules for processing items.
+ */
+internal object ItemProcessorResolverFactory {
+
+    /**
+     * Creates an ItemProcessorResolver with the appropriate rules for processing items.
+     *
+     * @return An instance of ItemProcessorResolver
+     */
+    fun create(): ItemProcessorResolver {
+
+        val rules = LinkedHashMap<ItemMatcher, ItemProcessor>()
+        rules[SulfurasMatcher()] = SulfurasItemProcessor()
+
+        return ItemProcessorResolver(rules)
+    }
+}

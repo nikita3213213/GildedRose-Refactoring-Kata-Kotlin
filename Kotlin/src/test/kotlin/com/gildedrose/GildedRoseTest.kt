@@ -1,15 +1,25 @@
 package com.gildedrose
 
+import com.gildedrose.processor.resolver.ItemProcessorResolver
+import com.gildedrose.processor.resolver.ItemProcessorResolverFactory
 import org.junit.jupiter.api.Assertions.assertAll
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.TestInstance
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 internal class GildedRoseTest {
+
+    @BeforeAll
+    fun setup() {
+        itemProcessorResolver = ItemProcessorResolverFactory.create()
+    }
 
     @Test
     fun afterOneDay() {
         val items = textFixtureItems()
-        val app = GildedRose(items)
+        val app = GildedRose(items, itemProcessorResolver)
 
         updateDays(app, 1)
 
@@ -28,7 +38,7 @@ internal class GildedRoseTest {
     @Test
     fun afterTwoDays() {
         val items = textFixtureItems()
-        val app = GildedRose(items)
+        val app = GildedRose(items, itemProcessorResolver)
 
         updateDays(app, 2)
 
@@ -70,6 +80,10 @@ internal class GildedRoseTest {
             Item("Backstage passes to a TAFKAL80ETC concert", 5, 49),
             Item("Conjured Mana Cake", 3, 6)
         )
+
+    private companion object {
+        private lateinit var itemProcessorResolver: ItemProcessorResolver
+    }
 }
 
 

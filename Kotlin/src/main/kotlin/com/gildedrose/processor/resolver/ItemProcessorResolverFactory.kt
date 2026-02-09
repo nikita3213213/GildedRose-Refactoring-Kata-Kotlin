@@ -3,9 +3,11 @@ package com.gildedrose.processor.resolver
 import com.gildedrose.processor.AgedBrieItemProcessor
 import com.gildedrose.processor.BackstagePassesItemProcessor
 import com.gildedrose.processor.ConjuredItemProcessor
+import com.gildedrose.processor.DefaultItemProcessor
 import com.gildedrose.processor.ItemProcessor
 import com.gildedrose.processor.SulfurasItemProcessor
 import com.gildedrose.processor.resolver.matcher.AgedBrieMatcher
+import com.gildedrose.processor.resolver.matcher.AllItemsMatcher
 import com.gildedrose.processor.resolver.matcher.BackstagePassesMatcher
 import com.gildedrose.processor.resolver.matcher.ConjuredMatcher
 import com.gildedrose.processor.resolver.matcher.ItemMatcher
@@ -28,6 +30,7 @@ internal object ItemProcessorResolverFactory {
         rules[AgedBrieMatcher()] = AgedBrieItemProcessor()
         rules[ConjuredMatcher()] = ConjuredItemProcessor()
         rules[BackstagePassesMatcher()] = BackstagePassesItemProcessor()
+        rules[AllItemsMatcher()] = DefaultItemProcessor()
 
         return ItemProcessorResolver(rules)
     }

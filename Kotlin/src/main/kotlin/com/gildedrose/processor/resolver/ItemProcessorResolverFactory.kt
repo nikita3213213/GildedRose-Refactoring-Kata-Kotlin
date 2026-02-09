@@ -1,10 +1,12 @@
 package com.gildedrose.processor.resolver
 
 import com.gildedrose.processor.AgedBrieItemProcessor
+import com.gildedrose.processor.BackstagePassesItemProcessor
 import com.gildedrose.processor.ConjuredItemProcessor
 import com.gildedrose.processor.ItemProcessor
 import com.gildedrose.processor.SulfurasItemProcessor
 import com.gildedrose.processor.resolver.matcher.AgedBrieMatcher
+import com.gildedrose.processor.resolver.matcher.BackstagePassesMatcher
 import com.gildedrose.processor.resolver.matcher.ConjuredMatcher
 import com.gildedrose.processor.resolver.matcher.ItemMatcher
 import com.gildedrose.processor.resolver.matcher.SulfurasMatcher
@@ -25,6 +27,7 @@ internal object ItemProcessorResolverFactory {
         rules[SulfurasMatcher()] = SulfurasItemProcessor()
         rules[AgedBrieMatcher()] = AgedBrieItemProcessor()
         rules[ConjuredMatcher()] = ConjuredItemProcessor()
+        rules[BackstagePassesMatcher()] = BackstagePassesItemProcessor()
 
         return ItemProcessorResolver(rules)
     }

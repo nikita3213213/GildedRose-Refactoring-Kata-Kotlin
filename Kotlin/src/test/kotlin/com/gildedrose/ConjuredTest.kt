@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.TestInstance
 import kotlin.test.Test
 
-@Disabled("Disabled since Conjured items are not yet implemented")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 internal class ConjuredTest {
 

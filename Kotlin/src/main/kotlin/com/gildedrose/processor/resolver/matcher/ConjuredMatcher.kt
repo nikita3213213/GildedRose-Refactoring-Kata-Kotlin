@@ -7,9 +7,5 @@ import com.gildedrose.Item
  */
 internal class ConjuredMatcher : ItemMatcher {
 
-    override fun match(item: Item): Boolean = CONJURED == item.name
-
-    private companion object {
-        private const val CONJURED = "Conjured Mana Cake"
-    }
+    override fun match(item: Item): Boolean = ItemNames.CONJURED == item.name
 }

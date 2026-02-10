@@ -7,9 +7,5 @@ import com.gildedrose.Item
  */
 internal class SulfurasMatcher : ItemMatcher {
 
-    override fun match(item: Item): Boolean = SULFURAS == item.name
-
-    private companion object {
-        private const val SULFURAS = "Sulfuras, Hand of Ragnaros"
-    }
+    override fun match(item: Item): Boolean = ItemNames.SULFURAS == item.name
 }

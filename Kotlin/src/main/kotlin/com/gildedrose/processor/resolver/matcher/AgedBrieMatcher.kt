@@ -7,9 +7,5 @@ import com.gildedrose.Item
  */
 internal class AgedBrieMatcher : ItemMatcher {
 
-    override fun match(item: Item): Boolean = AGED_BRIE == item.name
-
-    private companion object {
-        private const val AGED_BRIE = "Aged Brie";
-    }
+    override fun match(item: Item): Boolean = ItemNames.AGED_BRIE == item.name
 }

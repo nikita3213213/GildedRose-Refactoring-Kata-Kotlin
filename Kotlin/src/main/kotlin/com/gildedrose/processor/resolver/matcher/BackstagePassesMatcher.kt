@@ -7,9 +7,5 @@ import com.gildedrose.Item
  */
 internal class BackstagePassesMatcher : ItemMatcher {
 
-    override fun match(item: Item): Boolean = BACKSTAGE_PASSES == item.name
-
-    private companion object {
-        private const val BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
-    }
+    override fun match(item: Item): Boolean = ItemNames.BACKSTAGE_PASSES == item.name
 }
